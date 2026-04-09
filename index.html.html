@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Ammu 💖</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@400;600&display=swap');
+        
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to bottom, #ffe4e8, #fff0f5);
+            color: #5a2a3a;
+            text-align: center;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+        
+        .hearts-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: #e91e63;
+            opacity: 0.6;
+            animation: floatHeart linear infinite;
+        }
+        
+        @keyframes floatHeart {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0.6; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        .container { max-width: 800px; margin: 0 auto; padding: 20px; position: relative; z-index: 1; }
+        
+        h1 { font-family: 'Dancing Script', cursive; font-size: 4.5rem; color: #e91e63; margin: 20px 0 10px; }
+        .subtitle { font-size: 1.6rem; color: #c2185b; }
+
+        .message {
+            font-size: 1.4rem; line-height: 1.7; margin: 30px 0; padding: 25px;
+            background: white; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .game {
+            background: linear-gradient(145deg, #fff0f5, #fce7f3);
+            margin: 35px auto; padding: 35px 25px; border-radius: 30px;
+            max-width: 420px; box-shadow: 0 15px 35px rgba(236, 72, 153, 0.25);
+            border: 4px solid #fdb4d8; position: relative; overflow: hidden;
+            transition: all 0.5s ease;
+        }
+        
+        .game:hover { transform: translateY(-15px) scale(1.03); box-shadow: 0 25px 50px rgba(236, 72, 153, 0.35); }
+
+        button, .clickable {
+            background: linear-gradient(90deg, #e91e63, #db2777);
+            color: white; border: none; padding: 16px 40px; font-size: 1.2rem;
+            border-radius: 50px; cursor: pointer; margin: 10px;
+            transition: all 0.3s; box-shadow: 0 8px 15px rgba(233, 30, 99, 0.3);
+        }
+        button:hover, .clickable:hover { transform: scale(1.1); }
+
+        .heart-beat { animation: beat 1.2s infinite; }
+        @keyframes beat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.4); } }
+    </style>
+</head>
+<body>
+    <div class="hearts-bg" id="hearts-bg"></div>
+
+    <div class="container">
+        <h1>Happy Birthday Ammu! 💖</h1>
+        <p class="subtitle">You are the most precious gift in my life 🌟</p>
+        
+        <div class="message">
+            <p>Dear Ammu,</p>
+            <p>Today is all about you! Wishing you a day filled with love, laughter, cake, and all the happiness you deserve.</p>
+            <p>You make every day brighter just by being you. I love you so much! ❤️</p>
+            <p class="heart-beat">♥ ♥ ♥</p>
+        </div>
+
+        <div class="game">
+            <h3>❤️ How Much I Love You</h3>
+            <p id="meter-result" style="font-size:1.6rem; min-height:70px;">Click the button!</p>
+            <button onclick="loveMeter()">Check Love Meter</button>
+        </div>
+        
+        <!-- Enhanced Kiss Game -->
+        <div class="game">
+            <h3>💋 Click for Kisses</h3>
+            <div id="kiss" onclick="giveKiss()" 
+                 style="font-size:110px; cursor:pointer; margin:15px 0; display:inline-block; transition:0.4s;">
+                💋
+            </div>
+            <p id="kiss-text" style="font-size:1.3rem; min-height:60px;"></p>
+            <p id="kiss-count" style="font-size:1rem; color:#e91e63; margin-top:10px;">Kisses sent: 0</p>
+        </div>
+
+        <div class="game">
+            <h3>🎁 Magic Love Box</h3>
+            <div id="magic-box" onclick="openMagicBox()" style="font-size:90px; cursor:pointer; margin:20px 0; transition:0.4s;">🎁</div>
+            <p id="magic-result" style="font-size:1.3rem; min-height:70px;"></p>
+        </div>
+
+        <div class="game">
+            <h3>🤗 Virtual Hug Machine</h3>
+            <div id="hug-area" onclick="sendHug()" 
+                 style="font-size:110px; cursor:pointer; margin:20px 0; display:inline-block; transition:0.4s;">
+                🤗
+            </div>
+            <p id="hug-text" style="font-size:1.3rem; min-height:60px;"></p>
+            <p id="hug-count" style="font-size:1rem; color:#e91e63; margin-top:10px;">Hugs sent: 0</p>
+        </div>
+        
+        <div style="margin:50px 0; font-size:1.35rem;">
+            May this year be the best one yet!<br>
+            I’m so lucky to celebrate you today 🥰
+        </div>
+        
+        <p style="margin-top:60px; color:#c2185b; font-size:1.1rem;">
+            Made with lots of love just for Ammu 💕
+        </p>
+    </div>
+
+    <script>
+        // Background hearts
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = ['❤️','💖','💗','💘'][Math.floor(Math.random()*4)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 8 + 10) + 's';
+            heart.style.fontSize = (Math.random() * 15 + 18) + 'px';
+            document.getElementById('hearts-bg').appendChild(heart);
+            setTimeout(() => heart.remove(), 20000);
+        }
+        setInterval(createFloatingHeart, 400);
+        for(let i = 0; i < 12; i++) setTimeout(createFloatingHeart, i*200);
+
+        let hugCount = 0;
+        let kissCount = 0;
+
+        function sendHug() {
+            const hugArea = document.getElementById('hug-area');
+            const hugText = document.getElementById('hug-text');
+            const countEl = document.getElementById('hug-count');
+            
+            hugArea.style.transform = 'scale(1.8) rotate(10deg)';
+            hugArea.textContent = '🫂';
+            
+            for(let i = 0; i < 8; i++) {
+                setTimeout(() => createMiniHeart(hugArea, '💕'), i * 80);
+            }
+            
+            const messages = ["Big warm hug for my Ammu 🫂", "Squeezing you tight right now! ❤️", "Sending you the longest hug 🫂", "You are my safe place 🤗"];
+            hugText.textContent = messages[Math.floor(Math.random() * messages.length)];
+            
+            setTimeout(() => {
+                hugArea.style.transform = 'scale(1) rotate(0deg)';
+                hugArea.textContent = '🤗';
+            }, 900);
+            
+            hugCount++;
+            countEl.textContent = `Hugs sent: ${hugCount} 🫂`;
+        }
+
+        function giveKiss() {
+            const kissArea = document.getElementById('kiss');
+            const kissText = document.getElementById('kiss-text');
+            const countEl = document.getElementById('kiss-count');
+            
+            // Enhanced kiss animation
+            kissArea.style.transform = 'scale(1.8) rotate(-15deg)';
+            kissArea.textContent = '😙';
+            
+            // Flying kisses
+            for(let i = 0; i < 8; i++) {
+                setTimeout(() => createMiniHeart(kissArea, '💋'), i * 70);
+            }
+            
+            const wishes = ["Muahhh! 💕", "Big kiss for you! 😙", "Love you endlessly ❤️", "One more sweet kiss 🥰"];
+            kissText.textContent = wishes[Math.floor(Math.random() * wishes.length)];
+            
+            setTimeout(() => {
+                kissArea.style.transform = 'scale(1) rotate(0deg)';
+                kissArea.textContent = '💋';
+            }, 900);
+            
+            kissCount++;
+            countEl.textContent = `Kisses sent: ${kissCount} 💋`;
+        }
+
+        // Flying mini hearts/kisses
+        function createMiniHeart(parent, emoji) {
+            const mini = document.createElement('div');
+            mini.textContent = emoji;
+            mini.style.position = 'absolute';
+            mini.style.fontSize = '20px';
+            mini.style.left = '50%';
+            mini.style.top = '30%';
+            mini.style.transition = 'all 1.2s ease-out';
+            mini.style.opacity = '1';
+            parent.appendChild(mini);
+            
+            const angle = Math.random() * 90 - 45;
+            mini.style.transform = `translate(${angle}px, -140px) scale(0.7)`;
+            mini.style.opacity = '0';
+            
+            setTimeout(() => mini.remove(), 1400);
+        }
+
+        function loveMeter() {
+            const messages = ["100% + Infinity 💖", "Too much to measure! 😙", "Beyond the stars ✨", "Forever & Always ❤️"];
+            document.getElementById('meter-result').textContent = messages[Math.floor(Math.random() * messages.length)];
+        }
+        
+        function openMagicBox() {
+            const box = document.getElementById('magic-box');
+            const result = document.getElementById('magic-result');
+            box.style.transform = 'scale(1.4) rotate(20deg)';
+            const surprises = ["You are my favorite notification ❤️","Every moment with you feels like magic ✨","Your smile is my favorite view 😍","I fall in love with you more every day 💕"];
+            result.textContent = surprises[Math.floor(Math.random() * surprises.length)];
+            setTimeout(() => box.style.transform = 'scale(1)', 600);
+        }
+
+        window.onload = () => {
+            setTimeout(() => {
+                document.getElementById('meter-result').textContent = "Always 100% in love with you 💖";
+            }, 1000);
+        };
+    </script>
+</body>
+</html>
